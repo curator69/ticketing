@@ -46,7 +46,7 @@ router.post(
             currency: "usd",
             unit_amount: order.price * 100,
             product_data: {
-              name: "T-shirt",
+              name: "Event ticket",
             },
           },
           quantity: 1,

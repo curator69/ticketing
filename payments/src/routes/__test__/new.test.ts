@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import { Order } from "../../models/order";
 import { OrderStatus } from "@curator-ticketing/common";
 import { Payment } from "../../models/payment";
+import { stripe } from "../../stripe";
 
 it("returns a 404 when purchasing an order that does not exist", async () => {
   await request(app)
@@ -79,6 +80,10 @@ it("returns a 201 with valid inputs", async () => {
       orderId: order.id,
     })
     .expect(201);
+
+  const session = (stripe.checkout.sessions.create as jest.Mock).mock
+    .calls[0][0];
+  expect(session.line_items[0].price_data.unit_amount).toEqual(price * 100);
 
   const payment = await Payment.findOne({
     orderId: order.id,
